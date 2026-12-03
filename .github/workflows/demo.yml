@@ -7,17 +7,15 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read # deploy-pages reads the uploaded artifact's metadata
   pages: write
   id-token: write
 concurrency:
   group: pages
   cancel-in-progress: true
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -34,5 +32,12 @@ jobs:
           cp -r packages/charts/dist _site/packages/charts/dist
           printf '<!doctype html><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=examples/vanilla/"><title>Glot Charts demo</title><a href="examples/vanilla/">Glot Charts demo</a>\n' > _site/index.html
       - uses: actions/upload-pages-artifact@v3
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
         uses: actions/deploy-pages@v4
