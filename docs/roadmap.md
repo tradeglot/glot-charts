@@ -2,13 +2,13 @@
 
 Glot Charts starts as a small Canvas 2D library for the web and grows into a GPU-rendered library for web, desktop and mobile. Everything below is planned; nothing here is a release date.
 
-| Step  | What                                                                                                                                                                                                  | Status          |
-| ----- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
-| 0.1   | Canvas 2D core for the web: candles, plot lines, a lower pane, shape marks, fills, trade marks, crosshair, pan and zoom, built-in dark and light themes, attribution                                  | This repository |
-| 0.2   | Public API in the shape below (`createChart`, series objects, `setData` and `update` for live bars), volume bars, price and time scales with locales, keyboard control and screen-reader descriptions | Planned         |
-| 0.3   | WebGL2 renderer for large data sets, with the Canvas 2D renderer as fallback                                                                                                                          | Planned         |
-| 0.x   | Drawing tools, multiple panes, a `Datafeed` interface for live data                                                                                                                                   | Planned         |
-| Later | A Rust core rendered through wgpu (WebGPU, Metal, Vulkan, DirectX 12) with packages for Swift, Kotlin and Rust apps; a compatibility layer for common chart APIs                                      | Planned         |
+| Step  | What                                                                                                                                                                                                                      | Status          |
+| ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------- |
+| 0.1   | Canvas 2D core for the web: candles, plot lines, a lower pane, shape marks, fills, trade marks, crosshair, pan and zoom, built-in dark and light themes, attribution, `createChart` and live `update`, npm and CDN builds | This repository |
+| 0.2   | Public API in the shape below (`createChart`, series objects, `setData` and `update` for live bars), volume bars, price and time scales with locales, keyboard control and screen-reader descriptions                     | Planned         |
+| 0.3   | WebGL2 renderer for large data sets, with the Canvas 2D renderer as fallback                                                                                                                                              | Planned         |
+| 0.x   | Drawing tools, multiple panes, a `Datafeed` interface for live data                                                                                                                                                       | Planned         |
+| Later | A Rust core rendered through wgpu (WebGPU, Metal, Vulkan, DirectX 12) with packages for Swift, Kotlin and Rust apps; a compatibility layer for common chart APIs                                                          | Planned         |
 
 ## API shape under consideration
 

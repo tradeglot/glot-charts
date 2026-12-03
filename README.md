@@ -18,23 +18,45 @@ An open-source financial chart library from TradeGlot: candles, indicator lines,
 
 <a id="status"></a>
 
-> **Status: 0.1 preview, in development.** This first version is a Canvas 2D library for the web, used by Glot Studio. The public API will change before 1.0; see the [roadmap](docs/roadmap.md). The package is not on npm yet.
+> **Status: 0.1 preview, in development.** A Canvas 2D library for the web, used by Glot Studio. The package is ready to publish but not on npm yet; build it from this repository until then. The public API may change before 1.0; see the [roadmap](docs/roadmap.md).
 
-## Quick look
+- No run-time dependencies, about 6 KB gzip (script-tag build; CI keeps it under 12 KB)
+- ES module with TypeScript types, plus a script-tag build (`GlotCharts` global)
+- Dark and light themes or your own colors; live bars with `update()`
+- Works with plain HTML, React, Vue or any framework ([examples](examples/README.md))
+
+## Install
+
+```bash
+npm install @tradeglot/charts   # once published
+```
+
+```html
+<script src="https://cdn.jsdelivr.net/npm/@tradeglot/charts@0.1/dist/glot-charts.min.js"></script>
+```
+
+Before the npm release: `pnpm install && pnpm --filter @tradeglot/charts build`, then use `packages/charts/dist/`.
+
+## Quick start
 
 ```ts
-import { GlotChart, barsFromCsv } from "@tradeglot/charts";
+import { createChart } from "@tradeglot/charts";
 
-const chart = new GlotChart(document.getElementById("chart")!, { theme: "dark" });
+const chart = createChart(document.getElementById("chart")!, { theme: "dark" }); // give #chart a height
 chart.setData({
-  bars: barsFromCsv(csvText), // time (Unix ms UTC), open, high, low, close
-  series: [{ name: "EMA 20", values: ema20, overlay: true }],
-  trades: [],
-  label: "Sample data",
+  bars: [{ time: Date.UTC(2026, 0, 5), open: 4101.2, high: 4110.8, low: 4098.5, close: 4108.3 }],
+  series: [{ name: "EMA 20", values: [4104.1], overlay: true }], // optional indicator lines
+});
+chart.update({
+  time: Date.UTC(2026, 0, 5, 1),
+  open: 4108.3,
+  high: 4116.9,
+  low: 4105.0,
+  close: 4116.4,
 });
 ```
 
-The chart follows the page's TradeGlot CSS variables (`--tg-*`) when they are set, otherwise the built-in `dark` or `light` theme, or the colors you pass.
+Read next: [getting started](docs/getting-started.md), [API reference](docs/api.md), [examples](examples/README.md) (try `examples/vanilla` in a browser), [changelog](CHANGELOG.md).
 
 ## Attribution
 
@@ -45,7 +67,8 @@ The chart shows a small "Glot Charts" logo by default (`attributionLogo: true`).
 | Path                                 | Content                                                                 |
 | ------------------------------------ | ----------------------------------------------------------------------- |
 | [`packages/charts`](packages/charts) | `@tradeglot/charts`: the library (TypeScript, no run-time dependencies) |
-| [`docs/`](docs/)                     | Attribution rules and roadmap                                           |
+| [`examples/`](examples/)             | Plain HTML, React and Vue examples with synthetic data                  |
+| [`docs/`](docs/)                     | Getting started, API reference, attribution rules, roadmap              |
 
 ## Develop
 

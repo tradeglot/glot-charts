@@ -1,0 +1,43 @@
+# Publishes @tradeglot/charts when a version tag (v0.1.0, v0.2.0-beta.1, ...) is pushed.
+# Needs the NPM_TOKEN repository secret. Nothing here runs on branches or pull requests.
+name: release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write # GitHub release with the built files
+  id-token: write # npm provenance
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          registry-url: https://registry.npmjs.org
+      - run: pnpm install --frozen-lockfile
+      - name: Tag matches the package version
+        run: |
+          version=$(node -p "require('./packages/charts/package.json').version")
+          test "v$version" = "$GITHUB_REF_NAME" || { echo "tag $GITHUB_REF_NAME != v$version"; exit 1; }
+      - run: pnpm lint && pnpm typecheck && pnpm test
+      - name: Publish to npm (prepack builds and checks dist/)
+        working-directory: packages/charts
+        run: |
+          tag=latest
+          case "$GITHUB_REF_NAME" in *-*) tag=next ;; esac
+          npm publish --provenance --access public --tag "$tag"
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      - name: GitHub release with the built files
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          prerelease=""
+          case "$GITHUB_REF_NAME" in *-*) prerelease="--prerelease" ;; esac
+          gh release create "$GITHUB_REF_NAME" $prerelease --title "Glot Charts $GITHUB_REF_NAME" \
+            --notes "See [CHANGELOG.md](https://github.com/tradeglot/glot-charts/blob/main/CHANGELOG.md)." \
+            packages/charts/dist/glot-charts.min.js packages/charts/dist/glot-charts.esm.min.js

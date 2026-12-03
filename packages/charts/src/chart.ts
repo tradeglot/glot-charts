@@ -2,13 +2,10 @@
 // legend, data label and the Glot Charts attribution (on by default).
 import { AXIS_W, drawFrame, type Frame } from "./draw";
 import { barAt, formatNumber, type Viewport } from "./scale";
-import { readTheme } from "./theme";
-import type { ChartData, ChartOptions } from "./types";
-
-/** Default attribution image, shipped with the package. */
-export const ATTRIBUTION_SRC = new URL("../assets/glot-charts-attribution.svg", import.meta.url)
-  .href;
-export const ATTRIBUTION_HREF = "https://tradeglot.com/";
+import { ATTRIBUTION_HREF, ATTRIBUTION_SRC } from "./attribution";
+import { applyThemeVars, injectStyles } from "./styles";
+import { readTheme, type ThemeOption } from "./theme";
+import type { Bar, ChartData, ChartOptions } from "./types";
 
 const MIN_BAR = 2;
 const MAX_BAR = 40;
@@ -18,7 +15,7 @@ export class GlotChart {
   private canvas: HTMLCanvasElement;
   private legend: HTMLDivElement;
   private labelEl: HTMLSpanElement;
-  private data: ChartData = { bars: [], series: [], trades: [] };
+  private data: ChartData = { bars: [] };
   private view: Viewport = { end: 0, barWidth: 8 };
   private frame: Frame = { width: 0, height: 0, hover: null, marked: null };
   private drag: { x: number; end: number } | null = null;
@@ -28,7 +25,7 @@ export class GlotChart {
 
   constructor(
     host: HTMLElement,
-    private readonly opts: ChartOptions = {},
+    private opts: ChartOptions = {},
   ) {
     this.el = document.createElement("div");
     this.el.className = "glot-chart";
@@ -60,6 +57,7 @@ export class GlotChart {
       link.append(logo);
       this.el.append(link);
     }
+    injectStyles(host.ownerDocument);
     host.append(this.el);
     this.bind();
     this.resize = new ResizeObserver(() => this.schedule());
@@ -72,11 +70,40 @@ export class GlotChart {
     if (!keepView || wasAtEnd) this.view.end = Math.max(0, data.bars.length - 1);
     this.labelEl.textContent = data.label ?? "";
     this.labelEl.hidden = !data.label;
-    this.canvas.setAttribute(
-      "aria-label",
-      `${data.bars.length} bars${data.label ? `, ${data.label}` : ""}`,
-    );
+    this.canvas.setAttribute("aria-label", this.ariaLabel());
     this.schedule();
+  }
+
+  /**
+   * Adds or changes the newest bar, for live data. A bar with the same time as the last bar
+   * replaces it; a later bar is appended. Indicator values for the new bar can follow through
+   * `setData`. Throws on a bar older than the last one.
+   */
+  update(bar: Bar): void {
+    const bars = this.data.bars;
+    const last = bars[bars.length - 1];
+    const atEnd = this.view.end >= bars.length - 1;
+    if (last && bar.time < last.time) {
+      throw new RangeError(`update: bar time ${bar.time} is older than the last bar ${last.time}`);
+    }
+    if (last && bar.time === last.time) bars[bars.length - 1] = bar;
+    else {
+      bars.push(bar);
+      if (atEnd) this.view.end = bars.length - 1;
+    }
+    this.canvas.setAttribute("aria-label", this.ariaLabel());
+    this.schedule();
+  }
+
+  /** Switches between the built-in themes or your own colors. */
+  setTheme(theme: ThemeOption): void {
+    this.opts = { ...this.opts, theme };
+    this.schedule();
+  }
+
+  /** The data the chart currently draws. */
+  getData(): ChartData {
+    return this.data;
   }
 
   /** Highlights one bar (debugger cursor) and scrolls it into view. */
@@ -100,6 +127,11 @@ export class GlotChart {
     this.resize.disconnect();
     cancelAnimationFrame(this.raf);
     this.el.remove();
+  }
+
+  private ariaLabel(): string {
+    const label = this.data.label;
+    return `${this.data.bars.length} bars${label ? `, ${label}` : ""}`;
   }
 
   private bind(): void {
@@ -155,7 +187,7 @@ export class GlotChart {
     }
     const f = (v: number) => formatNumber(v, 2);
     const parts = [`O ${f(b.open)}  H ${f(b.high)}  L ${f(b.low)}  C ${f(b.close)}`];
-    for (const s of this.data.series) {
+    for (const s of this.data.series ?? []) {
       const v = s.values[i];
       parts.push(`${s.name} ${v === null || v === undefined ? "na" : f(v)}`);
     }
@@ -183,6 +215,13 @@ export class GlotChart {
     this.frame.height = h;
     if (this.frame.hover === null)
       this.renderLegend(this.frame.marked ?? this.data.bars.length - 1);
-    drawFrame(ctx, this.data, this.view, readTheme(this.el, this.opts.theme), this.frame);
+    const theme = readTheme(this.el, this.opts.theme);
+    applyThemeVars(this.el, theme);
+    drawFrame(ctx, this.data, this.view, theme, this.frame);
   }
+}
+
+/** Creates a chart inside `host` (it fills the host, so give the host a size). */
+export function createChart(host: HTMLElement, options: ChartOptions = {}): GlotChart {
+  return new GlotChart(host, options);
 }

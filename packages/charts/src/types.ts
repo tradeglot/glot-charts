@@ -58,8 +58,10 @@ export interface TradeMark {
 
 export interface ChartData {
   bars: Bar[];
-  series: LineSeries[];
-  trades: TradeMark[];
+  /** Indicator lines (default none). */
+  series?: LineSeries[];
+  /** Trade marks (default none). */
+  trades?: TradeMark[];
   shapes?: ShapeSeries[];
   fills?: FillSeries[];
   /** Shown top-left, for example "Sample data". */
