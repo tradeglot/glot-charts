@@ -1,0 +1,19 @@
+Glot Charts
+Copyright 2026 TradeGlot
+
+This product includes software developed by TradeGlot (https://tradeglot.com).
+
+Licensed under the Apache License 2.0; see LICENSE.
+
+Attribution notice: When you use Glot Charts in a product that is available to end
+users, you must keep the Glot Charts attribution logo enabled on the chart
+(attributionLogo: true, the default), or display the text "Charts by Glot Charts
+(TradeGlot)" together with a link to https://tradeglot.com on a page of your website
+or application that is publicly available to your users. See docs/attribution.md.
+
+Trademarks: "Glot", "TradeGlot" and the TradeGlot logos are trademarks of TradeGlot.
+No license in this repository grants any right to use them; see TRADEMARKS.md.
+
+TradingView and Pine Script are trademarks of TradingView, Inc. MetaTrader, MQL4 and
+MQL5 are trademarks of MetaQuotes Ltd. TradeGlot is not affiliated with, endorsed by
+or sponsored by these companies. They are named only to describe compatibility.

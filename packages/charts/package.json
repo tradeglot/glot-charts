@@ -1,0 +1,23 @@
+{
+  "name": "@tradeglot/charts",
+  "version": "0.1.0",
+  "description": "Glot Charts core: financial charts with candles, plot lines, marks and trades (Canvas 2D preview)",
+  "license": "Apache-2.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "files": [
+    "src",
+    "assets",
+    "NOTICE"
+  ],
+  "scripts": {
+    "typecheck": "tsc -p .",
+    "test": "vitest run --reporter=dot"
+  },
+  "devDependencies": {
+    "happy-dom": "^20.0.0"
+  }
+}
