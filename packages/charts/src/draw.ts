@@ -32,7 +32,8 @@ export function drawFrame(
   f: Frame,
 ): void {
   const plotW = f.width - AXIS_W;
-  const lower = d.series.filter((s) => !s.overlay);
+  const series = d.series ?? [];
+  const lower = series.filter((s) => !s.overlay);
   const mainH = (f.height - AXIS_H) * (lower.length ? 0.72 : 1);
   const lowerTop = mainH;
   const lowerH = f.height - AXIS_H - mainH;
@@ -43,7 +44,7 @@ export function drawFrame(
 
   const [a, b] = visibleRange(d.bars.length, plotW, v);
   const vis = d.bars.slice(a, b + 1);
-  const overlays = d.series.filter((s) => s.overlay);
+  const overlays = series.filter((s) => s.overlay);
   const [lo, hi] = extent([
     ...vis.flatMap((x) => [x.low, x.high]),
     ...overlays.flatMap((s) => s.values.slice(a, b + 1)),
@@ -80,7 +81,7 @@ export function drawFrame(
     ctx.fillRect(cx - bw / 2, top, bw, Math.max(1, y(Math.min(bar.open, bar.close)) - top));
   }
 
-  for (const fl of d.fills ?? []) drawFill(ctx, fl, d.series, th, a, b, x, y);
+  for (const fl of d.fills ?? []) drawFill(ctx, fl, series, th, a, b, x, y);
   overlays.forEach((s, k) => {
     const color = th.series[k % th.series.length]!;
     if (s.colors?.some((c) => c)) coloredLine(ctx, s, color, th, a, b, x, y);
@@ -90,7 +91,7 @@ export function drawFrame(
 
   // Trade markers: ▲ entry below the bar for buys, ▼ above for sells; exit as a ring.
   const index = (t: number) => bisect(d.bars, t);
-  for (const t of d.trades) {
+  for (const t of d.trades ?? []) {
     const ie = index(t.entryTime);
     const ix = index(t.exitTime);
     const color = t.side === "buy" ? th.up : th.down;

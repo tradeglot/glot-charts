@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Glot Charts demo</title>
+    <style>
+      :root {
+        color-scheme: dark;
+        --page-bg: #0e0f1a;
+        --page-text: #eceef8;
+        --page-muted: #a3a8c3;
+        --page-border: #2a2e48;
+      }
+      :root[data-theme="light"] {
+        color-scheme: light;
+        --page-bg: #f6f6fb;
+        --page-text: #14152b;
+        --page-muted: #5a5f7a;
+        --page-border: #dcddea;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        padding: 16px;
+        background: var(--page-bg);
+        color: var(--page-text);
+        font:
+          14px/1.5 system-ui,
+          sans-serif;
+      }
+      header {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 16px;
+        align-items: center;
+        margin-bottom: 12px;
+      }
+      h1 {
+        font-size: 18px;
+        margin: 0;
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        background: transparent;
+        border: 1px solid var(--page-border);
+        border-radius: 6px;
+        padding: 4px 10px;
+        cursor: pointer;
+      }
+      #chart {
+        height: min(70vh, 560px);
+        border: 1px solid var(--page-border);
+        border-radius: 8px;
+        overflow: hidden;
+      }
+      p {
+        color: var(--page-muted);
+        margin: 12px 0 0;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Glot Charts</h1>
+      <button id="theme" type="button">Light theme</button>
+      <button id="live" type="button">Pause live bars</button>
+    </header>
+    <div id="chart"></div>
+    <p>
+      Synthetic data, generated in this page; not market prices. Drag to pan, scroll to zoom. Charts
+      show past prices. Trading involves risk of loss.
+    </p>
+
+    <!-- After the package is on npm, a CDN serves the same file, for example
+         https://cdn.jsdelivr.net/npm/@tradeglot/charts@0.1/dist/glot-charts.min.js -->
+    <script src="../../packages/charts/dist/glot-charts.min.js"></script>
+    <script>
+      // Synthetic hourly bars: a seeded random walk, so every visit shows the same history.
+      let seed = 42;
+      const random = () => (seed = (seed * 1664525 + 1013904223) % 4294967296) / 4294967296;
+      const HOUR = 3600 * 1000;
+      const bars = [];
+      let price = 4100;
+      for (let i = 0; i < 300; i++) {
+        const open = price;
+        const close = open + (random() - 0.48) * 12;
+        bars.push({
+          time: Date.UTC(2026, 0, 5) + i * HOUR,
+          open,
+          high: Math.max(open, close) + random() * 6,
+          low: Math.min(open, close) - random() * 6,
+          close,
+        });
+        price = close;
+      }
+      // EMA 20, one value per bar (null until there is enough history).
+      const k = 2 / 21;
+      const ema = [];
+      const emaAt = (i) =>
+        i < 19 ? null : (ema[i - 1] ?? bars[i].close) * (1 - k) + bars[i].close * k;
+      bars.forEach((_, i) => ema.push(emaAt(i)));
+
+      const chart = GlotCharts.createChart(document.getElementById("chart"), { theme: "dark" });
+      chart.setData({
+        bars,
+        series: [{ name: "EMA 20", values: ema, overlay: true }],
+        label: "Synthetic data, 1h",
+      });
+
+      // Live bars: the last bar moves every second; a new bar starts every five ticks.
+      let ticks = 0;
+      const tick = () => {
+        const last = bars[bars.length - 1];
+        const close = last.close + (random() - 0.5) * 4;
+        const next =
+          ++ticks % 5 === 0
+            ? { time: last.time + HOUR, open: last.close, high: last.close, low: last.close, close }
+            : { ...last, close, high: Math.max(last.high, close), low: Math.min(last.low, close) };
+        chart.update(next); // replaces the last bar or appends a new one
+        ema[bars.length - 1] = emaAt(bars.length - 1);
+      };
+      let timer = setInterval(tick, 1000);
+
+      document.getElementById("live").onclick = (e) => {
+        if (timer) {
+          clearInterval(timer);
+          timer = 0;
+        } else timer = setInterval(tick, 1000);
+        e.target.textContent = timer ? "Pause live bars" : "Resume live bars";
+      };
+      document.getElementById("theme").onclick = (e) => {
+        const light = document.documentElement.dataset.theme !== "light";
+        document.documentElement.dataset.theme = light ? "light" : "dark";
+        chart.setTheme(light ? "light" : "dark");
+        e.target.textContent = light ? "Dark theme" : "Light theme";
+      };
+    </script>
+  </body>
+</html>

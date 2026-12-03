@@ -20,3 +20,29 @@ jobs:
       - run: pnpm lint
       - run: pnpm typecheck
       - run: pnpm test
+      - name: Build the package and check its files and size
+        run: pnpm --filter @tradeglot/charts build && pnpm --filter @tradeglot/charts check-dist
+      - name: Package contents
+        working-directory: packages/charts
+        run: npm pack --dry-run
+      - uses: actions/upload-artifact@v4
+        with:
+          name: glot-charts-dist
+          path: packages/charts/dist
+  examples:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        example: [react, vue]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @tradeglot/charts build
+      - name: Build the ${{ matrix.example }} example
+        working-directory: examples/${{ matrix.example }}
+        run: npm install --no-audit --no-fund && npm run build
