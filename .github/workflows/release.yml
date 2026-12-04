@@ -1,9 +1,11 @@
-# Publishes @tradeglotnpm/charts when a version tag (v0.1.0, v0.2.0-beta.1, ...) is pushed.
-# Needs the NPM_TOKEN repository secret. Nothing here runs on branches or pull requests.
+# Publishes @tradeglotnpm/charts when a version tag (v0.1.0, v0.2.0-beta.1, ...) is pushed, or
+# when run by hand on main (Actions > release > Run workflow): then the tag is v<package version>
+# and the GitHub release creates it. Needs the NPM_TOKEN repository secret.
 name: release
 on:
   push:
     tags: ["v*"]
+  workflow_dispatch:
 permissions:
   contents: write # GitHub release with the built files
   id-token: write # npm provenance
@@ -19,16 +21,22 @@ jobs:
           cache: pnpm
           registry-url: https://registry.npmjs.org
       - run: pnpm install --frozen-lockfile
-      - name: Tag matches the package version
+      - name: Release tag from the package version
         run: |
-          version=$(node -p "require('./packages/charts/package.json').version")
-          test "v$version" = "$GITHUB_REF_NAME" || { echo "tag $GITHUB_REF_NAME != v$version"; exit 1; }
+          tag="v$(node -p "require('./packages/charts/package.json').version")"
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
+            test "$GITHUB_REF_NAME" = main || { echo "run it on main, not $GITHUB_REF_NAME"; exit 1; }
+            git ls-remote --exit-code --tags origin "refs/tags/$tag" && { echo "$tag already exists"; exit 1; }
+          else
+            test "$tag" = "$GITHUB_REF_NAME" || { echo "tag $GITHUB_REF_NAME != $tag"; exit 1; }
+          fi
+          echo "TAG=$tag" >> "$GITHUB_ENV"
       - run: pnpm lint && pnpm typecheck && pnpm test
       - name: Publish to npm (prepack builds and checks dist/)
         working-directory: packages/charts
         run: |
           tag=latest
-          case "$GITHUB_REF_NAME" in *-*) tag=next ;; esac
+          case "$TAG" in *-*) tag=next ;; esac
           npm publish --provenance --access public --tag "$tag"
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
@@ -37,7 +45,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           prerelease=""
-          case "$GITHUB_REF_NAME" in *-*) prerelease="--prerelease" ;; esac
-          gh release create "$GITHUB_REF_NAME" $prerelease --title "Glot Charts $GITHUB_REF_NAME" \
+          case "$TAG" in *-*) prerelease="--prerelease" ;; esac
+          gh release create "$TAG" $prerelease --target "$GITHUB_SHA" --title "Glot Charts $TAG" \
             --notes "See [CHANGELOG.md](https://github.com/tradeglot/glot-charts/blob/main/CHANGELOG.md)." \
             packages/charts/dist/glot-charts.min.js packages/charts/dist/glot-charts.esm.min.js
