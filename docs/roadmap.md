@@ -13,7 +13,7 @@ Glot Charts starts as a small Canvas 2D library for the web and grows into a GPU
 ## API shape under consideration
 
 ```ts
-import { createChart, CandleSeries } from "@tradeglot/charts";
+import { createChart, CandleSeries } from "@tradeglotnpm/charts";
 
 const chart = createChart(document.getElementById("chart")!, {
   theme: "dark", // "dark" | "light" | your own colors

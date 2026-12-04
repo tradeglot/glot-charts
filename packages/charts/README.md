@@ -1,4 +1,4 @@
-# @tradeglot/charts
+# @tradeglotnpm/charts
 
 Open-source financial charts for the web: candles, indicator lines, shape marks, fills and trade marks on Canvas 2D, with crosshair, pan and zoom. No run-time dependencies; about 6 KB gzip. Up is blue and down is orange by default.
 
@@ -7,19 +7,19 @@ Open-source financial charts for the web: candles, indicator lines, shape marks,
 ## Install
 
 ```bash
-npm install @tradeglot/charts
+npm install @tradeglotnpm/charts
 ```
 
 Or with a script tag (global `GlotCharts`):
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/@tradeglot/charts@0.1/dist/glot-charts.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tradeglotnpm/charts@0.1/dist/glot-charts.min.js"></script>
 ```
 
 ## Quick start
 
 ```ts
-import { createChart } from "@tradeglot/charts";
+import { createChart } from "@tradeglotnpm/charts";
 
 const chart = createChart(document.getElementById("chart")!, { theme: "dark" }); // give #chart a height
 chart.setData({

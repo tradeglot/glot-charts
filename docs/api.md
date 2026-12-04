@@ -1,6 +1,6 @@
 # API reference (0.1)
 
-Everything below is exported from `@tradeglot/charts` (ES module) and, in the script-tag build, from the `GlotCharts` global. The API is a preview and may change before 1.0; changes are listed in the [changelog](../CHANGELOG.md).
+Everything below is exported from `@tradeglotnpm/charts` (ES module) and, in the script-tag build, from the `GlotCharts` global. The API is a preview and may change before 1.0; changes are listed in the [changelog](../CHANGELOG.md).
 
 ## createChart(host, options?)
 

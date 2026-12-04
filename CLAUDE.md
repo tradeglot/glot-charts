@@ -4,21 +4,21 @@ Open Glot Charts library (Apache 2.0 with an attribution NOTICE). 0.1 is a Canva
 
 ## Commands
 
-| Task                        | Command                                                                               |
-| --------------------------- | ------------------------------------------------------------------------------------- |
-| Check before reporting done | `just check` (format, lint, typecheck, tests of changed packages, repository checks)  |
-| Test the library            | `pnpm --filter @tradeglot/charts test`                                                |
-| Test one case               | `pnpm --filter @tradeglot/charts test -t "attribution"`                               |
-| Build and check `dist/`     | `pnpm --filter @tradeglot/charts build && pnpm --filter @tradeglot/charts check-dist` |
-| Try the demo                | build, then `python3 -m http.server` at the root and open `/examples/vanilla/`        |
+| Task                        | Command                                                                                     |
+| --------------------------- | ------------------------------------------------------------------------------------------- |
+| Check before reporting done | `just check` (format, lint, typecheck, tests of changed packages, repository checks)        |
+| Test the library            | `pnpm --filter @tradeglotnpm/charts test`                                                   |
+| Test one case               | `pnpm --filter @tradeglotnpm/charts test -t "attribution"`                                  |
+| Build and check `dist/`     | `pnpm --filter @tradeglotnpm/charts build && pnpm --filter @tradeglotnpm/charts check-dist` |
+| Try the demo                | build, then `python3 -m http.server` at the root and open `/examples/vanilla/`              |
 
 ## Module map
 
-| Path              | Responsibility                                                | May depend on |
-| ----------------- | ------------------------------------------------------------- | ------------- |
-| `packages/charts` | `@tradeglot/charts`: chart component, drawing, scales, themes | none          |
-| `examples/`       | Plain HTML, React, Vue examples (not workspace packages)      | the package   |
-| `docs/`           | Getting started, API reference, attribution rules, roadmap    | none          |
+| Path              | Responsibility                                                   | May depend on |
+| ----------------- | ---------------------------------------------------------------- | ------------- |
+| `packages/charts` | `@tradeglotnpm/charts`: chart component, drawing, scales, themes | none          |
+| `examples/`       | Plain HTML, React, Vue examples (not workspace packages)         | the package   |
+| `docs/`           | Getting started, API reference, attribution rules, roadmap       | none          |
 
 ## Rules
 

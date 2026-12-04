@@ -7,7 +7,7 @@
     "build": "vite build"
   },
   "dependencies": {
-    "@tradeglot/charts": "file:../../packages/charts",
+    "@tradeglotnpm/charts": "file:../../packages/charts",
     "vue": "^3.5.0"
   },
   "devDependencies": {

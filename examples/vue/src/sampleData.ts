@@ -1,6 +1,6 @@
 // Synthetic hourly bars (a seeded random walk), so the example runs without a data feed.
 // Not market prices.
-import type { Bar } from "@tradeglot/charts";
+import type { Bar } from "@tradeglotnpm/charts";
 
 export function sampleBars(count = 300, start = Date.UTC(2026, 0, 5)): Bar[] {
   let seed = 42;

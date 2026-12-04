@@ -28,19 +28,19 @@ An open-source financial chart library from TradeGlot: candles, indicator lines,
 ## Install
 
 ```bash
-npm install @tradeglot/charts   # once published
+npm install @tradeglotnpm/charts   # once published
 ```
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/@tradeglot/charts@0.1/dist/glot-charts.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tradeglotnpm/charts@0.1/dist/glot-charts.min.js"></script>
 ```
 
-Before the npm release: `pnpm install && pnpm --filter @tradeglot/charts build`, then use `packages/charts/dist/`.
+Before the npm release: `pnpm install && pnpm --filter @tradeglotnpm/charts build`, then use `packages/charts/dist/`.
 
 ## Quick start
 
 ```ts
-import { createChart } from "@tradeglot/charts";
+import { createChart } from "@tradeglotnpm/charts";
 
 const chart = createChart(document.getElementById("chart")!, { theme: "dark" }); // give #chart a height
 chart.setData({
@@ -64,11 +64,11 @@ The chart shows a small "Glot Charts" logo by default (`attributionLogo: true`).
 
 ## Layout
 
-| Path                                 | Content                                                                 |
-| ------------------------------------ | ----------------------------------------------------------------------- |
-| [`packages/charts`](packages/charts) | `@tradeglot/charts`: the library (TypeScript, no run-time dependencies) |
-| [`examples/`](examples/)             | Plain HTML, React and Vue examples with synthetic data                  |
-| [`docs/`](docs/)                     | Getting started, API reference, attribution rules, roadmap              |
+| Path                                 | Content                                                                    |
+| ------------------------------------ | -------------------------------------------------------------------------- |
+| [`packages/charts`](packages/charts) | `@tradeglotnpm/charts`: the library (TypeScript, no run-time dependencies) |
+| [`examples/`](examples/)             | Plain HTML, React and Vue examples with synthetic data                     |
+| [`docs/`](docs/)                     | Getting started, API reference, attribution rules, roadmap                 |
 
 ## Develop
 

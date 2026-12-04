@@ -21,7 +21,7 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm test
       - name: Build the package and check its files and size
-        run: pnpm --filter @tradeglot/charts build && pnpm --filter @tradeglot/charts check-dist
+        run: pnpm --filter @tradeglotnpm/charts build && pnpm --filter @tradeglotnpm/charts check-dist
       - name: Package contents
         working-directory: packages/charts
         run: npm pack --dry-run
@@ -42,7 +42,7 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm --filter @tradeglot/charts build
+      - run: pnpm --filter @tradeglotnpm/charts build
       - name: Build the ${{ matrix.example }} example
         working-directory: examples/${{ matrix.example }}
         run: npm install --no-audit --no-fund && npm run build

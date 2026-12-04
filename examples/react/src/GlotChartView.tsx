@@ -1,7 +1,7 @@
 // A small React wrapper: create the chart once, hand it new data when props change,
 // dispose it on unmount.
 import { useEffect, useRef } from "react";
-import { createChart, type ChartData, type GlotChart } from "@tradeglot/charts";
+import { createChart, type ChartData, type GlotChart } from "@tradeglotnpm/charts";
 
 interface Props {
   data: ChartData;
