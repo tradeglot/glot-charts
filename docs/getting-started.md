@@ -2,7 +2,7 @@
 
 Glot Charts draws candles, indicator lines, marks and trades on a Canvas 2D element. It has no run-time dependencies and works with any framework or none.
 
-> The package is prepared for npm but not published yet. Until then, build it from this repository (below). The npm and CDN lines show how it will be installed once it is published.
+> Try it first in the [live demo](https://tradeglot.github.io/glot-charts/).
 
 ## 1. Install
 
@@ -26,7 +26,7 @@ ES module from a CDN:
 </script>
 ```
 
-From this repository, before the npm release:
+From source:
 
 ```bash
 pnpm install

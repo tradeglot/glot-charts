@@ -2,9 +2,9 @@
 
 All notable changes to `@tradeglotnpm/charts`. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow [Semantic Versioning](https://semver.org/); before 1.0, a minor version may change the API.
 
-## [0.1.0] - not yet released
+## [0.1.0] - 2026-12-04
 
-First public preview. Version 0.1.0 has not been published to npm; this entry lists what the first release will contain.
+First public preview, published to npm as `@tradeglotnpm/charts`.
 
 ### Added
 
