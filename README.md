@@ -6,10 +6,11 @@
 **An open-source financial chart library for the web: candles, indicator lines, marks and trades.**
 
 [![Status](https://img.shields.io/badge/status-preview%200.1-lightgrey)](#status)
+[![npm](https://img.shields.io/npm/v/@tradeglotnpm/charts)](https://www.npmjs.com/package/@tradeglotnpm/charts)
 [![License](https://img.shields.io/badge/license-Apache%202.0-blue)](LICENSE)
 [![Part of TradeGlot](https://img.shields.io/badge/part%20of-TradeGlot-0b1f3a)](https://github.com/tradeglot)
 
-[Language spec](https://github.com/tradeglot/glot-spec) · [All repositories](https://github.com/tradeglot) · [tradeglot.com](https://tradeglot.com)
+[Live demo](https://tradeglot.github.io/glot-charts/) · [Language spec](https://github.com/tradeglot/glot-spec) · [All repositories](https://github.com/tradeglot) · [tradeglot.com](https://tradeglot.com)
 
 </div>
 <!-- /tradeglot:header -->
@@ -18,7 +19,7 @@ An open-source financial chart library from TradeGlot: candles, indicator lines,
 
 <a id="status"></a>
 
-> **Status: 0.1 preview, in development.** A Canvas 2D library for the web, used by Glot Studio. The package is ready to publish but not on npm yet; build it from this repository until then. The public API may change before 1.0; see the [roadmap](docs/roadmap.md).
+> **Status: 0.1 preview, in development.** A Canvas 2D library for the web, used by Glot Studio. Published on npm as [`@tradeglotnpm/charts`](https://www.npmjs.com/package/@tradeglotnpm/charts). The public API may change before 1.0; see the [roadmap](docs/roadmap.md).
 
 - No run-time dependencies, about 6 KB gzip (script-tag build; CI keeps it under 12 KB)
 - ES module with TypeScript types, plus a script-tag build (`GlotCharts` global)
@@ -28,14 +29,14 @@ An open-source financial chart library from TradeGlot: candles, indicator lines,
 ## Install
 
 ```bash
-npm install @tradeglotnpm/charts   # once published
+npm install @tradeglotnpm/charts
 ```
 
 ```html
 <script src="https://cdn.jsdelivr.net/npm/@tradeglotnpm/charts@0.1/dist/glot-charts.min.js"></script>
 ```
 
-Before the npm release: `pnpm install && pnpm --filter @tradeglotnpm/charts build`, then use `packages/charts/dist/`.
+Live demo: [tradeglot.github.io/glot-charts](https://tradeglot.github.io/glot-charts/). To build from source: `pnpm install && pnpm --filter @tradeglotnpm/charts build`, then use `packages/charts/dist/`.
 
 ## Quick start
 

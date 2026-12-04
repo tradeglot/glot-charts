@@ -38,6 +38,7 @@ chart.update({
 
 ## Documentation
 
+- [Live demo](https://tradeglot.github.io/glot-charts/)
 - [Getting started](https://github.com/tradeglot/glot-charts/blob/main/docs/getting-started.md)
 - [API reference](https://github.com/tradeglot/glot-charts/blob/main/docs/api.md)
 - [Examples: plain HTML, React, Vue](https://github.com/tradeglot/glot-charts/tree/main/examples)
