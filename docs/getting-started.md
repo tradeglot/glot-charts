@@ -9,20 +9,20 @@ Glot Charts draws candles, indicator lines, marks and trades on a Canvas 2D elem
 Package manager:
 
 ```bash
-npm install @tradeglot/charts
+npm install @tradeglotnpm/charts
 ```
 
 Script tag from a CDN (global `GlotCharts`):
 
 ```html
-<script src="https://cdn.jsdelivr.net/npm/@tradeglot/charts@0.1/dist/glot-charts.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@tradeglotnpm/charts@0.1/dist/glot-charts.min.js"></script>
 ```
 
 ES module from a CDN:
 
 ```html
 <script type="module">
-  import { createChart } from "https://cdn.jsdelivr.net/npm/@tradeglot/charts@0.1/dist/glot-charts.esm.min.js";
+  import { createChart } from "https://cdn.jsdelivr.net/npm/@tradeglotnpm/charts@0.1/dist/glot-charts.esm.min.js";
 </script>
 ```
 
@@ -30,7 +30,7 @@ From this repository, before the npm release:
 
 ```bash
 pnpm install
-pnpm --filter @tradeglot/charts build   # writes packages/charts/dist/
+pnpm --filter @tradeglotnpm/charts build   # writes packages/charts/dist/
 ```
 
 ## 2. Draw a chart
@@ -40,7 +40,7 @@ pnpm --filter @tradeglot/charts build   # writes packages/charts/dist/
 ```
 
 ```ts
-import { createChart } from "@tradeglot/charts";
+import { createChart } from "@tradeglotnpm/charts";
 
 const chart = createChart(document.getElementById("chart")!, { theme: "dark" });
 chart.setData({

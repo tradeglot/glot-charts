@@ -1,4 +1,4 @@
-# Publishes @tradeglot/charts when a version tag (v0.1.0, v0.2.0-beta.1, ...) is pushed.
+# Publishes @tradeglotnpm/charts when a version tag (v0.1.0, v0.2.0-beta.1, ...) is pushed.
 # Needs the NPM_TOKEN repository secret. Nothing here runs on branches or pull requests.
 name: release
 on:

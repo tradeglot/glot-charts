@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to `@tradeglot/charts`. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow [Semantic Versioning](https://semver.org/); before 1.0, a minor version may change the API.
+All notable changes to `@tradeglotnpm/charts`. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and versions follow [Semantic Versioning](https://semver.org/); before 1.0, a minor version may change the API.
 
 ## [0.1.0] - not yet released
 

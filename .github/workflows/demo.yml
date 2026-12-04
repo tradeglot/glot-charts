@@ -24,7 +24,7 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm --filter @tradeglot/charts build
+      - run: pnpm --filter @tradeglotnpm/charts build
       - name: Assemble the site (same relative paths as the repository)
         run: |
           mkdir -p _site/examples _site/packages/charts

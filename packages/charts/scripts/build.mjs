@@ -59,4 +59,4 @@ for (const f of readdirSync(`${root}/dist`).filter((n) => n.endsWith(".d.ts"))) 
   const text = readFileSync(path, "utf8").replace(/from "(\.\/[\w-]+)"/g, 'from "$1.js"');
   writeFileSync(path, text);
 }
-console.log(`built @tradeglot/charts ${pkg.version} into dist/`);
+console.log(`built @tradeglotnpm/charts ${pkg.version} into dist/`);

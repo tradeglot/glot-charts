@@ -1,5 +1,5 @@
 {
-  "name": "@tradeglot/charts",
+  "name": "@tradeglotnpm/charts",
   "version": "0.1.0",
   "description": "Open-source financial chart library for the web: candles, indicator lines, marks and trades on Canvas 2D, with no run-time dependencies",
   "license": "Apache-2.0",
