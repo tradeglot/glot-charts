@@ -93,6 +93,19 @@ chart.setData({
 
 Call `chart.dispose()` when the host element goes away (for example in a React effect cleanup or a Vue `onBeforeUnmount`). See [examples](../examples/README.md) for React, Vue and plain HTML.
 
+## 7. Many series, price lines and your own drawings
+
+For a trading screen where series come and go, use `createTimeChart`: add candles, lines and histograms one by one, put price lines (entry, stop, target) and markers on them, and draw zones of your own with `addOverlay`. See the [API reference](api.md#time-chart-series-api).
+
+## Bundlers
+
+The logo is loaded from `assets/glot-charts-attribution.svg` next to the module. Some development servers (for example Vite's dependency pre-bundling) move the module, so the relative URL breaks. Import the file and pass it in:
+
+```ts
+import logo from "@tradeglotnpm/charts/assets/glot-charts-attribution.svg?url"; // Vite
+createTimeChart(el, { attributionSrc: logo });
+```
+
 ## Attribution
 
 The small Glot Charts logo is on by default. You may turn it off (`attributionLogo: false`) if you credit Glot Charts with a link on a public page of your product; see [attribution](attribution.md).

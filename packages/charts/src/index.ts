@@ -16,3 +16,20 @@ export type {
   ShapeSeries,
   TradeMark,
 } from "./types";
+export { TimeChart, createTimeChart } from "./series/time-chart";
+export { PriceLine, CandleSeries, LineSeriesApi, HistogramSeries } from "./series/series";
+export type {
+  AutoscaleFn,
+  CandleOptions,
+  ClickInfo,
+  HistogramOptions,
+  LineOptions,
+  LineStyleName,
+  Marker,
+  Overlay,
+  PriceLineOptions,
+  Range,
+  SeriesOptions,
+  TimeChartOptions,
+  TimeValue,
+} from "./series/types";
