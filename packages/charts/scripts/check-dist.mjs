@@ -8,9 +8,19 @@ import { gzipSync } from "node:zlib";
 const dist = fileURLToPath(new URL("../dist/", import.meta.url));
 const pkg = JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8"));
 // Budget for the minified script-tag build, gzip. The long-term target for the web core is
-// 120 KB (docs/roadmap.md); this tighter budget catches accidental growth early.
-const BUDGET_GZIP = 12 * 1024;
-const API = ["createChart", "GlotChart", "barsFromCsv", "THEMES", "readTheme", "VERSION"];
+// 120 KB (docs/roadmap.md); this tighter budget catches accidental growth early. 0.2 added the
+// series API (time chart), which moved it from 12 KB to 20 KB.
+const BUDGET_GZIP = 20 * 1024;
+const API = [
+  "createChart",
+  "GlotChart",
+  "createTimeChart",
+  "TimeChart",
+  "barsFromCsv",
+  "THEMES",
+  "readTheme",
+  "VERSION",
+];
 let failed = false;
 const fail = (msg) => {
   console.error(`FAIL ${msg}`);
